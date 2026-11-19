@@ -168,6 +168,21 @@
       "audio_url": "https://paper-podcasts.alphaxiv.org/01a161ce-1d3b-7e66-a51a-aa8a5e1aa044/podcast.mp3"
     },
     {
+      "id": "2610.28814",
+      "title": null,
+      "authors": [],
+      "duration": 487.026438,
+      "license": "arXiv 默认许可",
+      "topics": [
+        "Robotics"
+      ],
+      "cover": "cover.png",
+      "path": "2610.28814",
+      "published": "2026-10-20",
+      "views": 212,
+      "audio_url": "https://paper-podcasts.alphaxiv.org/01a16137-4a15-7ebf-be98-c4a87b5e9b51/podcast.mp3"
+    },
+    {
       "id": "2610.28594",
       "title": null,
       "authors": [],
