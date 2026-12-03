@@ -1,0 +1,240 @@
+{
+  "id": "2611.12310",
+  "title": null,
+  "authors": [],
+  "abstract": "",
+  "links": {
+    "alphaxiv": "https://www.alphaxiv.org/abs/2611.12310",
+    "arxiv": "https://arxiv.org/abs/2611.12310"
+  },
+  "audio": "https://paper-podcasts.alphaxiv.org/01a1c443-2edb-79f7-9b6f-178d3ffbb978/podcast.mp3",
+  "duration": 401.658,
+  "segments": [
+    {
+      "i": 0,
+      "speaker": "John",
+      "start": 0.0,
+      "end": 34.7,
+      "en": "In a hypothetical graduate course on optimization theory, today's lecture is on the optimal worst-case convergence rate of the heavy-ball method. Recent work such as Gradient Descent with Momentum: To Accelerate or to Super-Accelerate? and Exact Worst-Case Convergence Rates of Gradient Descent reflects a broader trend toward precise guarantees, not just promising examples. This paper tests momentum beyond quadratics, asking what survives across a whole function class. That matters whenever we rely on theory rather than a favorable benchmark. Yes, Noah?",
+      "zh": "在一门假设的优化理论研究生课程中，今天的讲座讲的是重球法的最优最坏情况收敛速率。近期的工作，比如《带动量的梯度下降：加速还是超加速？》和《梯度下降的精确最坏情况收敛速率》，反映了一个更广泛的趋势，即追求精确的保证，而不只是有希望的例子。这篇论文在二次函数之外检验动量，追问在整个函数类上究竟什么仍然成立。每当我们依赖理论而不是一个有利的基准时，这一点都很重要。是的，诺亚？"
+    },
+    {
+      "i": 1,
+      "speaker": "Noah",
+      "start": 35.86,
+      "end": 41.06,
+      "en": "Hi Professor, why might a method that works well on every quadratic still slow down on another function?",
+      "zh": "教授您好，为什么一个在每个二次函数上都表现良好的方法，换到另一个函数上却可能变慢呢？"
+    },
+    {
+      "i": 2,
+      "speaker": "John",
+      "start": 42.54,
+      "end": 71.46,
+      "en": "Heavy-ball takes a gradient step and adds a constant push in the direction of its previous step. On quadratics, that momentum can improve the convergence rate. But a quadratic has fixed curvature, while a general smooth, strongly convex function can change curvature across the landscape. The paper’s central point is that quadratic tests do not settle the worst-case behavior over that broader class. Its example makes the distinction visible: the path turns as it approaches the minimum.",
+      "zh": "重球法先走一步梯度，再沿着上一步的方向加一个恒定的推力。在二次函数上，这种动量能提升收敛速度。但二次函数的曲率是固定的，而一般的光滑强凸函数在整个地形上曲率会变化。这篇论文的核心观点是，二次函数上的测试并不能确定更广泛函数类上的最坏情况行为。它给出的例子让这一区别变得直观可见：路径在接近最小值时会转弯。"
+    },
+    {
+      "i": 3,
+      "speaker": "Noah",
+      "start": 72.48,
+      "end": 77.22,
+      "en": "So is the spiral example the proof that every choice of step size and momentum is slow?",
+      "zh": "那么，螺旋例子是否能证明无论怎么选步长和动量都很慢？"
+    },
+    {
+      "i": 4,
+      "speaker": "John",
+      "start": 78.18,
+      "end": 108.66,
+      "en": "No. The spiral is an illustration for one particular tuning, not a universal counterexample. At condition number 100, that tuning gives a spiral whose distance shrinks by a factor of 0.92 per step, while the slowest quadratic contracts at 0.858 or faster. The comparison shows how quadratics can look reassuring even when a nonquadratic function is slower. The all-tunings theorem needs a separate argument that covers every constant choice of step size and momentum.",
+      "zh": "不是。螺旋只是一个特定调参下的示例，并非普遍的反例。在条件数为100时，那种调参产生的螺旋每步距离缩小为原来的0.92倍，而最慢的二次函数每步至少收缩到0.858倍。这个对比说明，即使某个非二次函数更慢，二次函数也可能看起来很让人放心。要证明覆盖所有调参的定理，还需要一个单独的论证，涵盖步长和动量的每一种固定选择。"
+    },
+    {
+      "i": 5,
+      "speaker": "John",
+      "start": 109.68,
+      "end": 139.68,
+      "en": "The construction prescribes iterates that rotate by a fixed angle while their distance to the minimum shrinks. The heavy-ball update then determines which gradients would produce that path. Along it, the gradients have both a component toward the current iterate and a sideways component. A single fixed quadratic curvature matrix cannot keep supplying that sideways component as the path rotates. Interpolation conditions show that a suitable nonquadratic smooth, strongly convex function can do so.",
+      "zh": "这个构造规定了一系列迭代点，它们以固定角度旋转，同时到最小值的距离不断缩小。然后，重球更新决定了什么样的梯度会产生这条路径。沿着这条路径，梯度既有指向当前迭代点的分量，也有侧向分量。单一的固定二次曲率矩阵无法在路径旋转时持续提供这个侧向分量。插值条件表明，一个合适的非二次光滑强凸函数可以做到这一点。"
+    },
+    {
+      "i": 6,
+      "speaker": "Noah",
+      "start": 140.46,
+      "end": 146.04,
+      "en": "Can you clarify how that construction leads to the number eight, rather than just showing that spirals are possible?",
+      "zh": "你能说清楚那个构造是怎么得出数字8的吗，而不只是证明螺旋是可能的？"
+    },
+    {
+      "i": 7,
+      "speaker": "John",
+      "start": 146.88,
+      "end": 178.86,
+      "en": "Convexity limits how much sideways turning the function can induce; stronger curvature constraints make that turning more costly. The paper balances those constraints and finds that the best spiral obstruction approaches a contraction factor of one minus eight divided by the condition number. The proof also handles tunings that already perform no better than that on quadratics. Otherwise, it constructs a suitable rotating path. This quadratic-versus-spiral split is what makes the lower bound apply to every tuning.",
+      "zh": "凸性限制了函数能诱导多少横向转弯；更强的曲率约束会让这种转弯代价更高。论文平衡了这些约束，发现最优的螺旋阻碍趋近于一个收缩因子，即一减去八除以条件数。证明还处理了那些在二次函数上已经不优于该值的调参方案。否则，它就构造一条合适的旋转路径。正是这种二次函数与螺旋的二分，使得下界适用于每一种调参方案。"
+    },
+    {
+      "i": 8,
+      "speaker": "Noah",
+      "start": 179.82,
+      "end": 184.04,
+      "en": "What does the paper mean by a worst-case rate, and how should we interpret the factor of eight?",
+      "zh": "论文说的最坏情况速率是什么意思，因子8又该怎么理解？"
+    },
+    {
+      "i": 9,
+      "speaker": "John",
+      "start": 185.18,
+      "end": 216.76,
+      "en": "The rate is the asymptotic distance-to-minimum factor per iteration, maximized over functions in the stated class and starting points. A smaller factor means fewer iterations for the same reduction in distance. For dimensions of at least 2 and condition numbers of at least 400, the paper bounds its scaled rate quantity between eight minus 64 divided by the square root of the condition number, and eight. That quantity therefore approaches eight as the condition number grows.",
+      "zh": "这个速率是每次迭代的渐近距离到最小值因子，在所述函数类中的函数和起始点上取最大值。因子越小，意味着距离缩减相同幅度所需的迭代次数越少。对于至少为2的维度和至少为400的条件数，论文将其缩放后的速率量界定在8减去64除以条件数的平方根与8之间。因此，该量随着条件数的增大而趋近于8。"
+    },
+    {
+      "i": 10,
+      "speaker": "John",
+      "start": 217.74,
+      "end": 248.36,
+      "en": "The other half of the result is an explicit family of constant tunings that approaches the lower-bound limit. For condition numbers of at least 400, its certified rate has a finite-condition correction, so the authors do not claim that this family is optimal at every fixed condition number. They prove its guarantee with a Lyapunov function, an energy-like measure that can combine distance, momentum, and gradient terms. It contracts for every function in the class and every starting pair.",
+      "zh": "结果另一半是一族显式的常数调参，能逼近下界极限。当条件数至少为400时，其经认证的速率带有一个有限条件数修正项，因此作者并不声称这族调参在每个固定条件数下都是最优的。他们用一个李雅普诺夫函数来证明其保证，这是一种类似能量的度量，可以组合距离、动量和梯度项。它对该类中的每个函数和每个起始点对都收缩。"
+    },
+    {
+      "i": 11,
+      "speaker": "Noah",
+      "start": 248.36,
+      "end": 253.52,
+      "en": "Does the certificate depend on a numerical search, or is the guarantee itself exact?",
+      "zh": "这个证明证书是依赖数值搜索得到的，还是保证本身就是精确的？"
+    },
+    {
+      "i": 12,
+      "speaker": "John",
+      "start": 254.48,
+      "end": 287.08,
+      "en": "Some coefficients in the certificate were first found numerically and rounded. The authors then verify the certificate’s positivity exactly over the stated parameter range using root counting. That distinction matters: numerical exploration helped suggest the proof, but the final guarantee is not merely a floating-point observation. Together, the certificate and the lower bound establish the asymptotic optimum in dimensions of at least 2, for constant parameters and exact gradients.",
+      "zh": "证书中的一些系数最初是通过数值方法找到并取整的。随后，作者使用根计数法在所述参数范围内精确验证了证书的正性。这一区别很重要：数值探索帮助提出了证明思路，但最终的保证不仅仅是浮点观察。证书和下界共同确立了在维度至少为2、参数恒定且梯度精确的情况下的渐近最优性。"
+    },
+    {
+      "i": 13,
+      "speaker": "Noah",
+      "start": 288.02,
+      "end": 292.38,
+      "en": "How does this result change the picture compared with earlier work on heavy-ball dynamics?",
+      "zh": "与以往关于重球动力学的研究相比，这一结果如何改变整体图景？"
+    },
+    {
+      "i": 14,
+      "speaker": "John",
+      "start": 294.46,
+      "end": 327.68,
+      "en": "Goujaud, Taylor, and Dieuleveut’s Provable Non-Accelerations of the Heavy-Ball Method already used nonconvergent cycles in multiple dimensions to show that heavy-ball can fail to accelerate. But their result left a broad gap in the worst-case rate constant. This paper narrows the question to an exact asymptotic target: a lower bound for every tuning matched by an attainable family. A concurrent study, Two Answers on Heavy-Ball Dynamics, develops a broad theory of rotating sequences, but does not optimize over tunings to identify this constant.",
+      "zh": "Goujaud、Taylor和Dieuleveut的《重球法的可证明非加速性》已经利用多维情形下的非收敛循环来表明重球法可能无法实现加速。但他们的结果在最坏情况速率常数上留下了很大的空白。本文把问题收窄到一个精确的渐近目标：为每一种调参给出下界，并配以可达到的族。一项同期研究《关于重球动力学的两个答案》发展了关于旋转序列的广泛理论，但没有针对调参进行优化以确定这一常数。"
+    },
+    {
+      "i": 15,
+      "speaker": "Noah",
+      "start": 328.72,
+      "end": 333.66,
+      "en": "So should practitioners expect a fourfold speedup, and does the same conclusion hold in one dimension?",
+      "zh": "那么实践者是否应该期待四倍的加速？同样的结论在一维情况下是否也成立？"
+    },
+    {
+      "i": 16,
+      "speaker": "John",
+      "start": 333.66,
+      "end": 366.26,
+      "en": "The factor of four describes asymptotic iteration counts for reducing distance, compared with gradient descent on this function class. It is not a claim about elapsed time, extra computation, stochastic gradients, or neural-network training. The spiral lower bound needs at least two dimensions, so whether the same limiting constant holds in one dimension remains open. The broader lesson is that momentum’s strong quadratic behavior does not by itself guarantee the same advantage across all smooth, strongly convex functions.",
+      "zh": "这个四倍说的是在这个函数类上缩短距离所需的渐近迭代次数，对比对象是梯度下降。它并不是在说实际耗时、额外计算量、随机梯度或神经网络训练。螺旋下界至少需要两个维度，所以一维情况下是否也成立同一个极限常数，目前还没有答案。更广泛的教训是，动量在二次函数上的强劲表现，本身并不能保证它在所有光滑强凸函数上都有同样的优势。"
+    },
+    {
+      "i": 17,
+      "speaker": "John",
+      "start": 367.3,
+      "end": 401.658,
+      "en": "The paper connects a geometric obstruction with an energy-based guarantee: rotating paths show what any constant tuning can be forced to face, while the Lyapunov certificate shows that a particular family can meet the limit asymptotically. That shifts the discussion from whether momentum accelerates on selected examples to what rate is possible across a defined function class. The memorable takeaway is that a method’s quadratic performance can conceal its worst-case behavior. Thanks for listening. If you have any further questions, ask our AI assistant or drop a comment.",
+      "zh": "这篇论文把几何上的障碍和基于能量的保证联系了起来：旋转路径说明了任何固定调参都可能被迫面对什么，而李雅普诺夫证书则表明某个特定函数族可以渐近地达到这个极限。这就把讨论从动量在挑选的例子中是否加速，转向了在某个定义好的函数类中可能达到什么速率。最值得记住的一点是，一个方法的二次性能可能掩盖它在最坏情况下的表现。感谢收听。如果还有问题，可以问我们的AI助手，或者留言评论。"
+    }
+  ],
+  "cover": "cover.png",
+  "bibtex": "@misc{hernanz2026optimalrateconstantheavyball,\n      title={The Optimal Rate Constant of Heavy-Ball Momentum on Smooth Strongly Convex Functions}, \n      author={Marcos Hernanz},\n      year={2026},\n      eprint={2611.12310},\n      archivePrefix={arXiv},\n      primaryClass={cs.LG},\n      url={https://arxiv.org/abs/2611.12310}, \n}",
+  "topics": [
+    "Optimization Methods"
+  ],
+  "peaks": [
+    0.72,
+    0.497,
+    0.522,
+    0.496,
+    0.383,
+    0.384,
+    0.519,
+    0.499,
+    0.306,
+    0.362,
+    0.409,
+    0.352,
+    0.2,
+    0.536,
+    0.445,
+    0.327,
+    0.324,
+    0.326,
+    0.366,
+    0.268,
+    0.509,
+    0.409,
+    0.312,
+    0.285,
+    0.287,
+    0.487,
+    0.502,
+    0.529,
+    0.416,
+    0.5,
+    0.443,
+    0.394,
+    0.452,
+    0.464,
+    0.395,
+    0.305,
+    0.306,
+    0.28,
+    0.212,
+    0.767,
+    0.536,
+    0.584,
+    0.487,
+    0.353,
+    0.361,
+    0.673,
+    1.0,
+    0.846,
+    0.823,
+    0.694,
+    0.657,
+    0.413,
+    0.991,
+    0.993,
+    0.85,
+    0.862,
+    0.66,
+    0.777,
+    0.397,
+    0.619,
+    0.498,
+    0.382,
+    0.565,
+    0.389,
+    0.518,
+    0.394,
+    0.412,
+    0.304,
+    0.288,
+    0.279,
+    0.213,
+    0.263
+  ],
+  "published": "2026-11-09",
+  "views": 157,
+  "license": "CC BY"
+}

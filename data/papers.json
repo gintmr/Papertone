@@ -2,6 +2,21 @@
   "generated_at": null,
   "episodes": [
     {
+      "id": "2611.12310",
+      "title": null,
+      "authors": [],
+      "duration": 401.65825,
+      "license": "CC BY",
+      "topics": [
+        "Optimization Methods"
+      ],
+      "cover": "cover.png",
+      "path": "2611.12310",
+      "published": "2026-11-09",
+      "views": 157,
+      "audio_url": "https://paper-podcasts.alphaxiv.org/01a1c443-2edb-79f7-9b6f-178d3ffbb978/podcast.mp3"
+    },
+    {
       "id": "2610.real-time-interactive-omni-intelligence",
       "title": null,
       "authors": [],
